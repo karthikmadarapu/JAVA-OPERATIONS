@@ -1,3 +1,4 @@
+package NumberGame;
 
 import java.util.*;
 public class Main {
@@ -7,6 +8,8 @@ public class Main {
 
         Scanner scanner = new Scanner(System.in);
         System.out.println("-----------NUMBER GAME----------");
+
+        System.out.println("Enter Your Name");
 
         String name = scanner.nextLine();
         System.out.println("Hello"+ " " + name);
