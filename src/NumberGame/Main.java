@@ -112,13 +112,13 @@ public class Main {
         System.out.println("Random Draw");
         int draw  = random.nextInt(30) + 1;
 
-        System.out.print("Your Random Draw is:  " + draw);
+        System.out.println("Your Random Draw is:  " + draw);
 
         if(draw >= 1 && draw <= 10){
             programA(scanner);
         } else if (draw >= 11 && draw<=20) {
 
-            programB();
+            programB(scanner, name);
 
         }else{
             programC();
@@ -147,7 +147,38 @@ public class Main {
 
         System.out.println(chalet + " " + "is for" + " " + matchedWord);
     }
-    public static void programB(){
+
+    public static void programB(Scanner scanner,  String name){
+        System.out.println("Welcome to TIC TAC TOE");
+        char [][] board = {
+                {'1', '2', '3'},
+                {'4', '5', '6'},
+                {'7', '8', '9'}
+        };
+
+        char currentPlayer = 'X';
+        // Print the initial Board
+        printBoard(board);
+        //Asking the player for the move
+        System.out.print("Player " +  currentPlayer + ", choose a spot between (1-9): ");
+        int move = scanner.nextInt();
+        // why it is move -1 is because we user or the visual ui is 1-9 but the
+        // machine code understands it as 0-8 so if the user or us gives 9 technically it is 8 so 9 - 1 is 8.
+        // and why it is / 3 because i we select 1 we need to place it inside the first position because 1-1 is 0 so
+        // and zero is / 3 is zero 0 and anything that is getting divided by 3 contains 0 will eventually placed inside the first row
+        int row = (move - 1) / 3;
+        int col = (move - 1) % 3;
+
+        //next step is to mark the move inside the board
+
+        if(board[row][col] != 'X' && board[row][col] != 'O'){
+            board[row][col] = currentPlayer;
+        }
+        else{
+            System.out.println("Spot Already Taken!");
+        }
+
+        printBoard(board);
     }
     public static void programC(){
     }
@@ -184,10 +215,19 @@ public class Main {
             default: return "Mystery Word Not Added Yet";
 
 
+        }
+    }
 
-
+    public static void printBoard(char[][] board){
+        System.out.println();
+        for(int r = 0; r < 3; r++){
+            System.out.println(" " + board[r][0] + " | " +  board[r][1] + " | " +  board[r][2] );
+            if(r < 2){
+                System.out.println(" ---+---+---");
+            }
 
         }
+        System.out.println();
     }
 
 }
