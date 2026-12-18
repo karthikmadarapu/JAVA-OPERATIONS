@@ -108,13 +108,14 @@ public class Main {
 
     private static void playComplexGame(Scanner scanner, String name, Random random) {
 
+        System.out.println("Game of three if random draw between 1-10(STRING ME AWAY) 11-20(TIC TAC TOE) 21-30(NUMBER DUNGEON)");
         System.out.println("Random Draw");
         int draw  = random.nextInt(30) + 1;
 
         System.out.print("Your Random Draw is:  " + draw);
 
         if(draw >= 1 && draw <= 10){
-            programA();
+            programA(scanner);
         } else if (draw >= 11 && draw<=20) {
 
             programB();
@@ -125,6 +126,68 @@ public class Main {
 
 
 
+
+    }
+
+    public static void programA(Scanner scanner){
+        System.out.print("""
+                
+                --------------------------------------------
+                
+                              STRING ME AWAY
+               
+                --------------------------------------------
+                """);
+
+        System.out.println("Enter a single letter (A-Z):  ");
+        // chalet : char+letter short form
+        char chalet = scanner.next().toUpperCase().charAt(0);
+
+        String matchedWord = getForLetter(chalet);
+
+        System.out.println(chalet + " " + "is for" + " " + matchedWord);
+    }
+    public static void programB(){
+    }
+    public static void programC(){
+    }
+
+
+    public static String getForLetter(char letter){
+        switch(letter){
+            case 'A' : return "Andrew Tate";
+            case 'B' : return "Billionaire";
+            case 'C' : return "Cash Flow";
+            case 'D' : return "Dana White";
+            case 'E' : return "Equity";
+            case 'F' : return "Fight Club";
+            case 'G' : return "Giant";
+            case 'H' : return "Hitler";
+            case 'I' : return "Invincible";
+            case 'J' : return "Jack Of All Trades";
+            case 'K' : return "Knowledge";
+            case 'L' : return "Loser";
+            case 'M' : return "Money";
+            case 'N' : return "Narcissist";
+            case 'O' : return "Odin";
+            case 'P' : return "Power";
+            case 'Q' : return "Quality";
+            case 'R' : return "Ritual";
+            case 'S' : return "Strength";
+            case 'T' : return "Tank";
+            case 'U' : return "Unique";
+            case 'V' : return "Virtue";
+            case 'W' : return "War";
+            case 'X' : return "Xerxes";
+            case 'Y' : return "Young";
+            case 'Z' : return "Zherka";
+            default: return "Mystery Word Not Added Yet";
+
+
+
+
+
+        }
     }
 
 }
