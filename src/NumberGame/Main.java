@@ -9,6 +9,7 @@ public class Main {
         int res;
 
         Scanner scanner = new Scanner(System.in);
+        Random random = new Random();
 
         String banner = """
                 =========================================
@@ -29,7 +30,7 @@ public class Main {
             playSimpleGame(scanner, name);
         }
         else{
-            playComplexGame(scanner , name);
+            playComplexGame(scanner , name, random);
         }
 
 
@@ -105,7 +106,24 @@ public class Main {
 
     // GAME 2: IF USER IS 18+++
 
-    private static void playComplexGame(Scanner scanner, String name) {
+    private static void playComplexGame(Scanner scanner, String name, Random random) {
+
+        System.out.println("Random Draw");
+        int draw  = random.nextInt(30) + 1;
+
+        System.out.print("Your Random Draw is:  " + draw);
+
+        if(draw >= 1 && draw <= 10){
+            programA();
+        } else if (draw >= 11 && draw<=20) {
+
+            programB();
+
+        }else{
+            programC();
+        }
+
+
 
     }
 
