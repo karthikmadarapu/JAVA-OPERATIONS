@@ -1,23 +1,57 @@
 package Classes_practice;
+import java.util.* ;
+import java.util.regex.Pattern;
 
 public class PersonId {
-    private String firstName;
-    private  String lastName;
-    private int age;
-    private String address;
 
-    public PersonId(String firstName, String lastName, int age, String address){
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.age = age;
-        this.address = address;
+    private static final Pattern VALID_NAME_PATTERN = Pattern.compile("^[\\p{L}]+(?:[ '\\-][\\p{L}]+)*$");
+    private String name;
+
+
+    public PersonId(String name){
+        setName(name);
     }
 
-    public void getDetails(){
-        String fullName = (firstName + " " + lastName);
-        System.out.println(fullName + " " + "is" + age + " years old");
-        System.out.println(fullName + "lives at" + " " + address);
+    public String getName(){
+        if(!isValidName(this.name)){
+            throw new IllegalStateException("Stored name is invalid: " + this.name);
+        }
+        return this.name;
+    }
+
+    public void setName(String name){
+
+        String cleaned = normalizeName(name);
+        if(!isValidName(cleaned)){
+            throw new IllegalArgumentException("Invalid name: " + name);
+        }
+        this.name = cleaned;
 
     }
+
+    public static String normalizeName(String name){
+        return name == null ? null : name.trim().replaceAll("\\s+", " ");
+    }
+
+
+
+    private static boolean isValidName(String name){
+        if(name == null || name.isBlank()){
+            return false;
+        }
+        for(int i = 0; i < name.length(); i++){
+            int type = Character.getType(name.charAt(i));
+            if(type == Character.CONTROL|| type == Character.FORMAT || type == Character.UNASSIGNED){
+                return false;
+            }
+        }
+        return VALID_NAME_PATTERN.matcher(name).matches();
+    }
+
+
+    public boolean equals(Object o){
+
+    }
+
 
 }

@@ -15,6 +15,7 @@ public class Main {
 
 
         Id_1.getDetails();
+//        Id_1.isValidName();
 
 
 
