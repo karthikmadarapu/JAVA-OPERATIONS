@@ -48,7 +48,8 @@ public class PersonId {
         return VALID_NAME_PATTERN.matcher(name).matches();
     }
 
-
+    // The Equals and hashcode check if there are two person objects with same name
+    // then it will point to one hashcode makes zero clashes between names and their memory storage.
     @Override
     public boolean equals(Object o){
 
