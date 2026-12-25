@@ -121,7 +121,7 @@ public class Main {
             programB(scanner, name);
 
         }else{
-            programC();
+            programC(scanner, random);
         }
 
 
@@ -180,7 +180,22 @@ public class Main {
 
         printBoard(board);
     }
-    public static void programC(){
+    public static void programC(Scanner scanner, Random random){
+
+        System.out.print("""
+                --------------------------------
+                        NUMBER DUNGEON
+                --------------------------------
+                """);
+        System.out.println("CHOOSE A VALID NUMBER FROM (1 TO 50): ");
+        int uiInput = scanner.nextInt();
+
+        int random_draw = random.nextInt(50) + 1;
+
+        System.out.println("Your Shot was: " + " " + uiInput);
+
+        System.out.println("Your Random Draw is:  " + random_draw);
+
     }
 
 
