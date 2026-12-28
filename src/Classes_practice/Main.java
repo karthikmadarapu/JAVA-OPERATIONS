@@ -19,6 +19,30 @@ public class Main {
         System.out.println(Arrays.toString(sortEven(num)));
 
 
+        // Creation of Arrays in java.
+        //1. Empty array with the fixed size.
+        // Most common in leetcode
+        int [] ars = new int [3];
+
+        //2. PreFilled  Array where the values we already know.
+        int [] arr = {10, 20, 30, 40, 50};
+
+        //3. Anonymous array that is directly passing into the function param
+
+        //someMethod(new int[] {1,2,3});
+
+
+        int num1 = 1;
+        int num2 = 20;
+        System.out.println(Arrays.toString(swap(num1, num2)));
+
+        System.out.println(num1);
+
+
+
+
+
+
 
 
 
@@ -60,6 +84,14 @@ public class Main {
       }
 
       return arr;
+    }
+
+
+    public static int[] swap(int a, int b){
+        int temp = a;
+        a = b;
+        b = temp;
+        return  new int []{a,b};
     }
 
 }
