@@ -39,6 +39,12 @@ public class Main {
         System.out.println(num1);
 
 
+        Array_1 me = new Array_1("mark", 1);
+
+        int high  = me.findBig(arr);
+        System.out.println(high);
+
+
 
 
 
