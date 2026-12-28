@@ -16,6 +16,8 @@ public class Main {
         System.out.println(findMax(num));
 
 
+        System.out.println(Arrays.toString(sortEven(num)));
+
 
 
 
@@ -40,6 +42,24 @@ public class Main {
             }
         }
         return high ;
+    }
+
+
+    public static int[] sortEven(int[] num){
+      int count = 0;
+      for(int n: num) {
+          if(n % 2 == 0) count++;
+      }
+
+      int [] arr = new int [count];
+      int idx = 0;
+      for (int n: num){
+          if(n % 2 == 0){
+              arr[idx++] = n;
+          }
+      }
+
+      return arr;
     }
 
 }
