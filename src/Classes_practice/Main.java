@@ -1,21 +1,19 @@
 package Classes_practice;
 
+import java.util.* ;
+
 public class Main {
 
     public static void main (String[] args){
 
 
-        Matrix matrix = new Matrix(2,3);
-        Money ACC_1 = new Money("Mark", 1, '$', '#', 100);
+        int [] integ = new int[4];
+        integ[0] = 24;
+        System.out.println(Arrays.toString(integ));
+        // int [] integer creates a new array object values of 4 zeros inside them !
 
-
-        matrix.setValue(0,0,5);
-        matrix.setValue(1,2,4);
-        matrix.printGrid();
-
-
-
-        ACC_1.transaction(150, true);
+        int [] num = {14, 72, 3, 99, 45};
+        System.out.println(findMax(num));
 
 
 
@@ -23,6 +21,25 @@ public class Main {
 
 
 
+
+
+
+
+
+    }
+
+
+
+    // finding the maximum value in Array of integers
+
+    public static int findMax(int [] nums){
+        int high = nums[0];
+        for(int i=0; i < nums.length; i++){
+            if(high < nums[i]) {
+                high = nums[i];
+            }
+        }
+        return high ;
     }
 
 }
