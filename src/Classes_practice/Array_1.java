@@ -21,4 +21,18 @@ public class Array_1{
     }
 
 
+
+    //Decision making
+    // function for chads
+
+    public  String hiChad(String name, int age){
+        if(age < 18) {
+            System.out.println("You are still a bitch! ");
+        }
+        else{
+            System.out.println("Welcome Chad");
+        }
+        System.out.println("How are you doing " + name + " ");
+        return name;
+    }
 }

@@ -44,6 +44,10 @@ public class Main {
         int high  = me.findBig(arr);
         System.out.println(high);
 
+        me.hiChad("Flash", 21);
+
+
+
 
 
 
