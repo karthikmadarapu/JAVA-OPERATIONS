@@ -15,8 +15,9 @@ public record Account(String id, String owner, double balance) {
 
             throw new IllegalArgumentException("No balance can be negative!");
         }
-
-
     }
+
+
+
 
 }
