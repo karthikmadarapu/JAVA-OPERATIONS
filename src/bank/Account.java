@@ -25,6 +25,13 @@ public record Account(String id, String owner, double balance) {
         return new Account(id, owner , balance - amount);
     }
 
+    public Account deposit(double amount){
+        if(amount <= 0){
+            throw new IllegalArgumentException("Amount must be positive");
+        }
+        return new Account(id, owner, balance + amount);
+    }
+
 
 
 
