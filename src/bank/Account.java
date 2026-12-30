@@ -12,9 +12,17 @@ public record Account(String id, String owner, double balance) {
         }
 
         if(balance < 0){
-
             throw new IllegalArgumentException("No balance can be negative!");
         }
+    }
+
+
+    public Account withdraw(double amount) throws InsufficientFundsException {
+        if(amount <= 0) throw new IllegalArgumentException("Withdrawal amount must be in positive.");
+        if(amount > balance){
+            throw new InsufficientFundsException("Insufficient funds: available " + balance);
+        }
+        return new Account(id, owner , balance - amount);
     }
 
 
