@@ -1,7 +1,7 @@
 package bank;
 
 public class TransferFailedException extends RuntimeException {
-  public TransferFailedException(String message) {
-    super(message);
-  }
+    public TransferFailedException(String msg, Throwable cause) {
+        super(msg, cause);
+    }
 }
