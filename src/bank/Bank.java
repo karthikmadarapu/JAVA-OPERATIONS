@@ -31,4 +31,29 @@ public class Bank {
         Account updated = current.withdraw(amount);
         accounts.put(id, updated);
     }
+
+
+
+    public void transfer(String fromId, String toId, double amount) throws InsufficientFundsException {
+        try{
+            if(fromId.equals(toId)){
+                throw new IllegalArgumentException("Cannot transfer to the same account.");
+            }
+            Account sender = find(fromId);
+            Account receiver = find(toId);
+            Account updatedSender = sender.withdraw(amount);
+            Account updatedReceiver = receiver.deposit(amount);
+
+            accounts.put(fromId, updatedSender);
+            accounts.put(toId, updatedReceiver);
+        }
+        catch(InsufficientFundsException e){
+            throw new TransferFailedException(
+                "Transfer failed from " +  fromId + "to"  + toId + "for amount" + amount, e
+            );
+        }
+        finally{
+            System.out.println("transfer attempted: " + fromId + "->" + toId);
+        }
+    }
 }
